@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kuro™ Control Panel — Konnichiwa Network</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-badge">kNet</span>
+      <h1><span class="kuro-gradient">Kuro™</span> Control Panel</h1>
+    </div>
+    <div class="server-switcher" id="serverSwitcher">
+      <button class="srv-card active" data-server="proxy"><span class="dot offline" id="dot-proxy"></span><div><strong>Proxy</strong><small id="meta-proxy">--</small></div></button>
+      <button class="srv-card" data-server="lobby"><span class="dot offline" id="dot-lobby"></span><div><strong>Lobby</strong><small id="meta-lobby">--</small></div></button>
+      <button class="srv-card" data-server="survival"><span class="dot offline" id="dot-survival"></span><div><strong>Survival</strong><small id="meta-survival">--</small></div></button>
+      <button class="srv-card" data-server="creative"><span class="dot offline" id="dot-creative"></span><div><strong>Creative</strong><small id="meta-creative">--</small></div></button>
+    </div>
+  </header>
+  <main class="grid">
+    <section class="panel console-panel">
+      <div class="panel-header">
+        <h2>Mini Console — <span id="activeServerLabel">PROXY</span></h2>
+        <div class="log-filters">
+          <select id="logFilter">
+            <option value="ALL">All Logs</option>
+            <option value="KURO">[Kuro] Only</option>
+            <option value="WARN">WARN / ERROR</option>
+          </select>
+          <button class="btn-ghost" id="refreshLogsBtn">Refresh</button>
+        </div>
+      </div>
+      <div class="log-window" id="logWindow"></div>
+      <div class="quick-chips">
+        <span class="chip-label">Quick:</span>
+        <button class="chip" data-cmd="glist">glist</button>
+        <button class="chip" data-cmd="tps">tps</button>
+        <button class="chip" data-cmd="kuro status">kuro status</button>
+        <button class="chip" data-cmd="kuro reload">kuro reload</button>
+        <button class="chip" data-cmd="Citizens reload">Citizens reload</button>
+      </div>
+      <form class="console-form" id="consoleForm">
+        <span class="prompt">&gt;</span>
+        <input type="text" id="consoleInput" placeholder="Scoped command (e.g. tps, glist, send Player lobby, kuro reload)..." autocomplete="off" />
+        <button type="submit" class="btn-primary">Run</button>
+      </form>
+      <div class="console-status" id="consoleStatus">Allowlist active: destructive &amp; permission commands blocked.</div>
+    </section>
+    <section class="panel inspector-panel">
+      <div class="tabs">
+        <button class="tab active" data-tab="plugins">Plugins</button>
+        <button class="tab" data-tab="config">Kuro Config</button>
+      </div>
+      <div class="tab-content active" id="tab-plugins">
+        <input type="text" id="pluginSearch" class="search-input" placeholder="Filter plugins..." />
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Plugin</th><th>Version</th><th>Status</th></tr></thead>
+            <tbody id="pluginTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="tab-content" id="tab-config">
+        <div class="config-toolbar">
+          <small>Edits <code>/opt/minecraft/velocity/plugins/kuro-velocity/config.toml</code></small>
+          <div>
+            <button class="btn-ghost" id="loadConfigBtn">Revert</button>
+            <button class="btn-primary" id="saveConfigBtn">Save &amp; Reload</button>
+          </div>
+        </div>
+        <textarea id="configEditor" spellcheck="false" placeholder="Loading config.toml..."></textarea>
+        <div class="console-status" id="configStatus"></div>
+      </div>
+    </section>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>
